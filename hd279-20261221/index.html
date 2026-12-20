@@ -19,7 +19,7 @@
   <script src="pvp-invite.js?v=0.57.1-hd279"></script>
   <script src="mobile-text-input.js?v=0.57.1-hd279"></script>
   <script src="federated-auth.js?v=0.57.1-hd279"></script>
-  <script src="Build/WebGL.hd.loader.js?v=0.57.1-hd279"></script>
+  <script src="Build/WebGL.hd.loader.js?v=0.57.1-hd279-stream"></script>
   <script>
     var canvas = document.querySelector('#unity-canvas');
     let gameInstance;
@@ -66,7 +66,7 @@
       companyName: "DefaultCompany",
       productName: "저글링마스터" + (preview ? '-BalancePreview' : ''),
       productVersion: "0.57.1-hd279"
-    }, function(progress) { const bar=document.querySelector('#progress'); if(bar)bar.value=Math.max(bar.value,Math.min(.96,progress)); })
+    }, function(progress) { const bar=document.querySelector('#progress'); if(bar)bar.value=Math.max(bar.value,Math.min(.08,progress*.08)); })
       .then(function(instance) { gameInstance = instance; document.querySelector('#loading').remove(); if (preview) window.dispatchEvent(new Event('jm-instance-ready')); else canvas.focus(); })
       .catch(function(error) { document.querySelector('#loading').remove(); document.querySelector('#error').textContent = '게임을 불러오지 못했습니다.\n' + error; });
   </script>
